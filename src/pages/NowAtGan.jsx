@@ -92,6 +92,16 @@ function TopicCard({ topic, index, total, onOpenImage }) {
           {topic.link.label} ←
         </Link>
       )}
+      {/* כמה קישורים חיצוניים בכרטיס אחד (למשל כמה שירים) */}
+      {topic.links?.length > 0 && (
+        <div className="now-topic-links">
+          {topic.links.map((l) => (
+            <a key={l.href} className="now-topic-link" href={l.href} target="_blank" rel="noopener noreferrer">
+              {l.label} ←
+            </a>
+          ))}
+        </div>
+      )}
       {/* הדגשה במסגרת — הטקסט והקישור שלו יושבים יחד */}
       {topic.note && (
         <aside className="now-topic-note">
