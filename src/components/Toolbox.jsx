@@ -189,60 +189,13 @@ function Hourglass() {
   )
 }
 
+/* במקום טיימר משלנו — הפניה לטיימר החזותי המומלץ, Mouse Timer */
 function Timer() {
-  const [running, setRunning] = useState(false)
-  const [seconds, setSeconds] = useState(0)
-  const intervalRef = useRef(null)
-
-  const toggle = useCallback(() => {
-    setRunning(prev => !prev)
-  }, [])
-
-  const reset = useCallback(() => {
-    setRunning(false)
-    setSeconds(0)
-    clearInterval(intervalRef.current)
-  }, [])
-
-  useEffect(() => {
-    if (running) {
-      intervalRef.current = setInterval(() => {
-        setSeconds(prev => prev + 1)
-      }, 1000)
-    } else {
-      clearInterval(intervalRef.current)
-    }
-    return () => clearInterval(intervalRef.current)
-  }, [running])
-
-  const mins = Math.floor(seconds / 60)
-  const secs = seconds % 60
-
+  const app = recommendedApps.find((item) => item.id === 'mouse-timer')
   return (
-    <div className="fullscreen-tool fullscreen-tool-stack">
-      <div className="timer-container">
-        <div className="timer-circle">
-          <div className="timer-display">
-            {mins.toString().padStart(2, '0')}:{secs.toString().padStart(2, '0')}
-          </div>
-        </div>
-        <div className="timer-buttons">
-          <button className="tool-btn" onClick={toggle}>
-            {running ? 'עצור' : 'התחל'}
-          </button>
-          <button className="tool-btn tool-btn-secondary" onClick={reset}>
-            איפוס
-          </button>
-        </div>
-      </div>
-
-      {/* הפניה לטיימר החזותי המומלץ */}
-      {recommendedApps.filter((app) => app.id === 'mouse-timer').map((app) => (
-        <div key={app.id} className="toolbox-apps toolbox-apps-in-tool">
-          <h3 className="toolbox-apps-title">📱 רוצים טיימר שהילדים רואים?</h3>
-          <AppCard app={app} />
-        </div>
-      ))}
+    <div className="toolbox-apps toolbox-apps-in-tool">
+      <h3 className="toolbox-apps-title">⏱️ טיימר שהילדים רואים</h3>
+      {app && <AppCard app={app} />}
     </div>
   )
 }
@@ -405,14 +358,6 @@ function ToolboxPopup({ onClose }) {
                 </button>
               ))}
 
-              {recommendedApps.length > 0 && (
-                <section className="toolbox-apps">
-                  <h3 className="toolbox-apps-title">📱 אפליקציה מומלצת</h3>
-                  {recommendedApps.map((app) => (
-                    <AppCard key={app.id} app={app} />
-                  ))}
-                </section>
-              )}
             </div>
           )}
         </div>
