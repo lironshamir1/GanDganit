@@ -219,7 +219,7 @@ function Timer() {
   const secs = seconds % 60
 
   return (
-    <div className="fullscreen-tool">
+    <div className="fullscreen-tool fullscreen-tool-stack">
       <div className="timer-container">
         <div className="timer-circle">
           <div className="timer-display">
@@ -235,6 +235,14 @@ function Timer() {
           </button>
         </div>
       </div>
+
+      {/* הפניה לטיימר החזותי המומלץ */}
+      {recommendedApps.filter((app) => app.id === 'mouse-timer').map((app) => (
+        <div key={app.id} className="toolbox-apps toolbox-apps-in-tool">
+          <h3 className="toolbox-apps-title">📱 רוצים טיימר שהילדים רואים?</h3>
+          <AppCard app={app} />
+        </div>
+      ))}
     </div>
   )
 }
@@ -327,6 +335,30 @@ const recommendedApps = [
   },
 ]
 
+function AppCard({ app }) {
+  return (
+    <div className="toolbox-app">
+      <div className="toolbox-app-head">
+        <span className="toolbox-item-icon">{app.icon}</span>
+        <span className="toolbox-item-title">{app.title}</span>
+      </div>
+      <p className="toolbox-app-text">{app.text}</p>
+      <div className="toolbox-app-links">
+        {app.ios && (
+          <a className="toolbox-app-link" href={app.ios} target="_blank" rel="noopener noreferrer">
+            לאייפון (App Store)
+          </a>
+        )}
+        {app.android && (
+          <a className="toolbox-app-link" href={app.android} target="_blank" rel="noopener noreferrer">
+            לאנדרואיד (Google Play)
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+
 /* ארגז הכלים אינו עמוד אלא פופ-אפ שנפתח מאייקון קבוע בפינה
    הימנית העליונה, כדי שהכלים יהיו זמינים מכל מקום באפליקציה. */
 function ToolboxPopup({ onClose }) {
@@ -377,25 +409,7 @@ function ToolboxPopup({ onClose }) {
                 <section className="toolbox-apps">
                   <h3 className="toolbox-apps-title">📱 אפליקציה מומלצת</h3>
                   {recommendedApps.map((app) => (
-                    <div key={app.id} className="toolbox-app">
-                      <div className="toolbox-app-head">
-                        <span className="toolbox-item-icon">{app.icon}</span>
-                        <span className="toolbox-item-title">{app.title}</span>
-                      </div>
-                      <p className="toolbox-app-text">{app.text}</p>
-                      <div className="toolbox-app-links">
-                        {app.ios && (
-                          <a className="toolbox-app-link" href={app.ios} target="_blank" rel="noopener noreferrer">
-                            לאייפון (App Store)
-                          </a>
-                        )}
-                        {app.android && (
-                          <a className="toolbox-app-link" href={app.android} target="_blank" rel="noopener noreferrer">
-                            לאנדרואיד (Google Play)
-                          </a>
-                        )}
-                      </div>
-                    </div>
+                    <AppCard key={app.id} app={app} />
                   ))}
                 </section>
               )}
