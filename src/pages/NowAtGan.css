@@ -614,3 +614,10 @@
     font-size: 1rem;
   }
 }
+
+/* כמה קישורים בכרטיס אחד — זה לצד זה, ובנייד זה מתחת לזה */
+.now-topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
