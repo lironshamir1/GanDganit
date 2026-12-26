@@ -314,6 +314,19 @@ const tools = [
   { id: 'dice', title: 'קובייה', icon: '🎲', component: Dice },
 ]
 
+/* אפליקציות מומלצות — מוצגות מתחת לכלים, עם קישורים לחנויות.
+   כדי להוסיף המלצה: מוסיפים פריט עם title, text וקישורי ios / android. */
+const recommendedApps = [
+  {
+    id: 'mouse-timer',
+    icon: '🐭',
+    title: 'Mouse Timer',
+    text: 'טיימר חזותי וחמוד, שעוזר לילדים לראות כמה זמן נשאר - גם לילדים שעוד מתקשים להבין את מושג הזמן. האפליקציה חינמית.',
+    ios: 'https://apps.apple.com/app/mouse-timer/id1235452961',
+    android: 'https://play.google.com/store/apps/details?id=jp.co.litalico.mousetimer1',
+  },
+]
+
 /* ארגז הכלים אינו עמוד אלא פופ-אפ שנפתח מאייקון קבוע בפינה
    הימנית העליונה, כדי שהכלים יהיו זמינים מכל מקום באפליקציה. */
 function ToolboxPopup({ onClose }) {
@@ -359,6 +372,33 @@ function ToolboxPopup({ onClose }) {
                   <span className="toolbox-item-title">{tool.title}</span>
                 </button>
               ))}
+
+              {recommendedApps.length > 0 && (
+                <section className="toolbox-apps">
+                  <h3 className="toolbox-apps-title">📱 אפליקציה מומלצת</h3>
+                  {recommendedApps.map((app) => (
+                    <div key={app.id} className="toolbox-app">
+                      <div className="toolbox-app-head">
+                        <span className="toolbox-item-icon">{app.icon}</span>
+                        <span className="toolbox-item-title">{app.title}</span>
+                      </div>
+                      <p className="toolbox-app-text">{app.text}</p>
+                      <div className="toolbox-app-links">
+                        {app.ios && (
+                          <a className="toolbox-app-link" href={app.ios} target="_blank" rel="noopener noreferrer">
+                            לאייפון (App Store)
+                          </a>
+                        )}
+                        {app.android && (
+                          <a className="toolbox-app-link" href={app.android} target="_blank" rel="noopener noreferrer">
+                            לאנדרואיד (Google Play)
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </section>
+              )}
             </div>
           )}
         </div>
