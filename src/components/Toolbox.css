@@ -391,13 +391,8 @@
   border: 1px solid rgba(232, 144, 122, 0.4);
 }
 
-/* ההפניה בתוך מסך הטיימר */
+/* מסך הטיימר — הפניה לאפליקציית Mouse Timer */
 .toolbox-apps-in-tool {
   width: 100%;
-  margin-top: 28px;
   text-align: right;
-}
-
-.fullscreen-tool-stack {
-  flex-direction: column;
 }
