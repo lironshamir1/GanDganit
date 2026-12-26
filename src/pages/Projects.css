@@ -275,6 +275,9 @@
 
 .project-sheet-image {
   display: block;
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
   margin-top: 10px;
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -298,4 +301,84 @@
   color: #d97a63;
   background: rgba(232, 144, 122, 0.12);
   border: 1px solid rgba(232, 144, 122, 0.4);
+}
+
+/* חלון הדף להדפסה — מסך מלא בתוך האפליקציה */
+.sheet-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  background: #2D2320;
+}
+
+.sheet-viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+  flex-shrink: 0;
+}
+
+.sheet-viewer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sheet-viewer-btn {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sheet-viewer-btn-main {
+  background: linear-gradient(135deg, #e8907a, #d97a63);
+  color: white;
+}
+
+.sheet-viewer-scroll {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.sheet-viewer-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: white;
+}
+
+/* בהדפסה — רק הדף, על כל העמוד */
+@media print {
+  body.printing-sheet > *:not(.sheet-viewer) {
+    display: none !important;
+  }
+  body.printing-sheet .sheet-viewer {
+    position: static;
+    background: white;
+  }
+  body.printing-sheet .sheet-viewer-bar {
+    display: none;
+  }
+  body.printing-sheet .sheet-viewer-scroll {
+    overflow: visible;
+    padding: 0;
+  }
+  body.printing-sheet .sheet-viewer-image {
+    border-radius: 0;
+    max-height: 100vh;
+    width: auto;
+    max-width: 100%;
+    margin: 0 auto;
+  }
 }

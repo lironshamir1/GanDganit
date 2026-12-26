@@ -1,6 +1,51 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from '../data/projectsData'
 import './Projects.css'
+
+/* דף להדפסה נפתח בתוך האפליקציה ולא בכרטיסייה חדשה: באפליקציה מותקנת
+   אין כפתור "חזור" של הדפדפן. בחלון יש "סגירה", "הדפסה" ו"שמירה". */
+function SheetViewer({ sheet, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+      document.body.classList.remove('printing-sheet')
+    }
+  }, [onClose])
+
+  /* בזמן ההדפסה מסתירים את כל השאר (ב-CSS), כך שיודפס רק הדף */
+  const print = () => {
+    document.body.classList.add('printing-sheet')
+    const done = () => {
+      document.body.classList.remove('printing-sheet')
+      window.removeEventListener('afterprint', done)
+    }
+    window.addEventListener('afterprint', done)
+    window.print()
+  }
+
+  return createPortal(
+    <div className="sheet-viewer" role="dialog" aria-label={sheet.title}>
+      <div className="sheet-viewer-bar">
+        <button type="button" className="sheet-viewer-btn" onClick={onClose}>✕ סגירה</button>
+        <div className="sheet-viewer-actions">
+          <button type="button" className="sheet-viewer-btn sheet-viewer-btn-main" onClick={print}>🖨️ הדפסה</button>
+          <a className="sheet-viewer-btn" href={sheet.src} download>⬇️ שמירה</a>
+        </div>
+      </div>
+      <div className="sheet-viewer-scroll">
+        <img className="sheet-viewer-image" src={sheet.src} alt={sheet.alt || sheet.title} />
+      </div>
+    </div>,
+    document.body
+  )
+}
 
 /* עמוד לקריאה בלבד. התוכן נכתב ב-src/data/projectsData.js
    /projects — חלונית לכל פרויקט; /projects/:id — העמוד של הפרויקט */
@@ -39,6 +84,7 @@ export default function Projects() {
 export function ProjectPage() {
   const { id } = useParams()
   const project = projects.find((item) => item.id === id)
+  const [sheetOpen, setSheetOpen] = useState(false)
 
   return (
     <div className="page projects-page">
@@ -96,13 +142,16 @@ export function ProjectPage() {
             <section className="project-sheet">
               {project.sheet.title && <h3 className="project-tips-title">{project.sheet.title}</h3>}
               {project.sheet.intro && <p className="project-tips-intro">{project.sheet.intro}</p>}
-              <a href={project.sheet.src} target="_blank" rel="noopener noreferrer" className="project-sheet-image">
+              <button type="button" className="project-sheet-image" onClick={() => setSheetOpen(true)}>
                 <img src={project.sheet.src} alt={project.sheet.alt || project.sheet.title} loading="lazy" />
-              </a>
-              <a href={project.sheet.src} target="_blank" rel="noopener noreferrer" className="project-sheet-link">
+              </button>
+              <button type="button" className="project-sheet-link" onClick={() => setSheetOpen(true)}>
                 {project.sheet.label || 'לפתיחה ולהדפסה'} ←
-              </a>
+              </button>
             </section>
+          )}
+          {sheetOpen && project.sheet?.src && (
+            <SheetViewer sheet={project.sheet} onClose={() => setSheetOpen(false)} />
           )}
 
           {project.closing && (
