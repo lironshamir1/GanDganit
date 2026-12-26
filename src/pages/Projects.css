@@ -265,3 +265,37 @@
     font-size: 0.92rem;
   }
 }
+
+/* דף להורדה/להדפסה בתוך עמוד פרויקט */
+.project-sheet {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(155, 138, 196, 0.25);
+}
+
+.project-sheet-image {
+  display: block;
+  margin-top: 10px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid rgba(155, 138, 196, 0.3);
+  background: white;
+}
+
+.project-sheet-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-sheet-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #d97a63;
+  background: rgba(232, 144, 122, 0.12);
+  border: 1px solid rgba(232, 144, 122, 0.4);
+}
