@@ -91,6 +91,20 @@ export function ProjectPage() {
             </section>
           )}
 
+          {/* דף להורדה/להדפסה (למשל טופס שממלאים בבית) */}
+          {project.sheet?.src && (
+            <section className="project-sheet">
+              {project.sheet.title && <h3 className="project-tips-title">{project.sheet.title}</h3>}
+              {project.sheet.intro && <p className="project-tips-intro">{project.sheet.intro}</p>}
+              <a href={project.sheet.src} target="_blank" rel="noopener noreferrer" className="project-sheet-image">
+                <img src={project.sheet.src} alt={project.sheet.alt || project.sheet.title} loading="lazy" />
+              </a>
+              <a href={project.sheet.src} target="_blank" rel="noopener noreferrer" className="project-sheet-link">
+                {project.sheet.label || 'לפתיחה ולהדפסה'} ←
+              </a>
+            </section>
+          )}
+
           {project.closing && (
             <footer className="project-closing">
               {project.closing.title && <p className="project-closing-title">{project.closing.title}</p>}
