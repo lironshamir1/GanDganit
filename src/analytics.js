@@ -2,7 +2,7 @@
 
 // ---------- ההגדרה היחידה: שם החשבון ב-GoatCounter ----------
 // למשל 'my-gan' עבור my-gan.goatcounter.com. כל עוד ריק, לא נטען ולא נספר דבר.
-const GOATCOUNTER_CODE = ''
+const GOATCOUNTER_CODE = 'gandganit'
 
 const LIVE_HOST = 'gandganitnew.onrender.com'
 
