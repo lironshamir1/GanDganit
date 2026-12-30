@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import twemoji from '@twemoji/api'
 import './App.css'
+import { trackPage } from './analytics'
 import BackHome from './components/BackHome'
 import ToolboxButton from './components/Toolbox'
 import AboutButton from './components/About'
@@ -34,6 +35,10 @@ function App() {
   // מעבר לעמוד חדש תמיד מתחיל מראש העמוד ולא ממשיך את הגלילה הקודמת
   useEffect(() => {
     window.scrollTo(0, 0)
+  }, [location.pathname])
+
+  useEffect(() => {
+    trackPage(location.pathname)
   }, [location.pathname])
 
   return (
