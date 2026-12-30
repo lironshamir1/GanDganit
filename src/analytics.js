@@ -1,51 +1,41 @@
-// מדידת כניסות אנונימית ב-Google Analytics.
-// בלי מזהה, או מחוץ לכתובת של האתר החי, לא נטען ולא נשלח דבר.
-const GA_ID = 'G-PH9EJ8V2BG'
+// ספירת כניסות עם GoatCounter: בלי עוגיות ובלי פרטים מזהים.
+
+// ---------- ההגדרה היחידה: שם החשבון ב-GoatCounter ----------
+// למשל 'my-gan' עבור my-gan.goatcounter.com. כל עוד ריק, לא נטען ולא נספר דבר.
+const GOATCOUNTER_CODE = ''
+
 const LIVE_HOST = 'gandganitnew.onrender.com'
 
 let started = false
 let lastPath = null
+const waiting = []
 
-function gtag() {
-  // gtag.js מצפה לאובייקט arguments ולא למערך
-  window.dataLayer.push(arguments)
+function send(vars) {
+  if (window.goatcounter?.count) window.goatcounter.count(vars)
+  else waiting.push(vars)
 }
 
 function start() {
   started = true
-  window.dataLayer = window.dataLayer || []
-  // בלי פרסום, בלי Google signals ובלי התאמה אישית
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'granted',
-  })
-  gtag('js', new Date())
-  gtag('config', GA_ID, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  })
+  // no_onload: הסקריפט לא סופר לבד בטעינה, אחרת העמוד הראשון ייספר פעמיים
+  window.goatcounter = { no_onload: true }
 
   const script = document.createElement('script')
   script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
+  script.src = 'https://gc.zgo.at/count.js'
+  script.dataset.goatcounter = `https://${GOATCOUNTER_CODE}.goatcounter.com/count`
+  script.onload = () => waiting.splice(0).forEach(send)
   document.head.appendChild(script)
+
+  // ביקור באתר כולו. GoatCounter סופר כל שם פעם אחת ל-8 שעות לכל מבקר,
+  // ולכן גם פתיחה חוזרת של האתר באותו זמן לא נספרת שוב.
+  send({ path: 'site-visit', title: 'ביקור באתר', event: true })
 }
 
-// נשלחת רק כתובת העמוד. הכתובות באתר מבוססות hash, ו-Analytics מתעלם ממנו
-// בדוחות, לכן העמוד נשלח ככתובת רגילה (למשל /now).
+// צפייה בעמוד. הכתובות באתר מבוססות hash, לכן הנתיב נשלח במפורש (למשל /now).
 export function trackPage(path) {
-  if (!GA_ID || window.location.hostname !== LIVE_HOST || path === lastPath) return
+  if (!GOATCOUNTER_CODE || window.location.hostname !== LIVE_HOST || path === lastPath) return
   lastPath = path
-  const page = { page_location: window.location.origin + path }
-  if (!started) {
-    window.dataLayer = window.dataLayer || []
-    gtag('set', page)
-    start()
-  } else {
-    gtag('set', page)
-  }
-  gtag('event', 'page_view', page)
+  if (!started) start()
+  send({ path })
 }
